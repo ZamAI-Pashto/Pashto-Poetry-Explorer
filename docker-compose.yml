@@ -1,0 +1,17 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      - DATABASE_URL=${DATABASE_URL:-sqlite:///./poetry.db}
+      - OPENAI_API_KEY
+      - OPENAI_MODEL=gpt-4o-mini
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - poetry_data:/app
+volumes:
+  poetry_data:
